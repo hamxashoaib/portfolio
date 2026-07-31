@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamza Shoaib | AI & Automation Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05050a;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --color-1: #00f2fe;
+      --color-2: #4facfe;
+      --color-3: #f093fb;
+      --color-4: #f5576c;
+      --whatsapp: #25D366;
+      --star: #ffb400;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(79, 172, 254, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(245, 87, 108, 0.08) 0%, transparent 50%);
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes gradientText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .animate-up { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1.0s; }
+    .delay-6 { animation-delay: 1.2s; }
+    .delay-7 { animation-delay: 1.4s; }
+    .delay-8 { animation-delay: 1.6s; }
+    .delay-9 { animation-delay: 1.8s; }
+
+    /* Nav */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; margin-bottom: 2rem; }
+    .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+    .brand span { color: var(--color-1); }
+    .nav-links { display: flex; gap: 2rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--color-1); text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); transition: 0.3s; }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    /* Profile Image */
+    .profile-img-container {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 3.5rem; 
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--color-1), var(--color-3));
+      box-shadow: 0 10px 30px rgba(0, 242, 254, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .profile-img-container:hover {
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(240, 147, 251, 0.4);
+    }
+    .profile-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--bg);
+      background-color: var(--card-bg);
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 4rem 0 8rem; display: flex; flex-direction: column; align-items: center; }
+    
+    .status {
+      display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px;
+      background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3);
+      color: var(--color-1); font-weight: 600; font-size: 0.9rem; margin-bottom: 2.5rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, var(--color-1), var(--color-3), var(--color-4), var(--color-2));
+      background-size: 300% auto; animation: gradientText 6s linear infinite;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-about {
+      font-size: 1.15rem; color: var(--text-muted); max-width: 650px; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 400;
+    }
+
+    /* Glowing Headline Tags */
+    .hero-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 3rem;
+    }
+    .glow-tag {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+      backdrop-filter: blur(10px); transition: 0.3s; color: var(--text-main);
+    }
+    .glow-tag:hover {
+      background: rgba(0, 242, 254, 0.15); border-color: var(--color-1);
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transform: translateY(-3px); color: var(--color-1);
+    }
+
+    /* Hero Buttons */
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--color-2), var(--color-1)); color: #000;
+      padding: 0.8rem 2rem; border-radius: 50px; font-weight: 800; font-size: 1rem;
+      transition: 0.3s; box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5); }
+    
+    .btn-secondary {
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main);
+      padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
+      transition: 0.3s; backdrop-filter: blur(10px); display: flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--text-muted); }
+
+    /* Hero Stats Grid */
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 600px; width: 100%; margin-top: 1rem;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 1.5rem; text-align: center; backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+    .stat-box:hover { border-color: var(--color-2); background: rgba(79, 172, 254, 0.05); transform: translateY(-5px); }
+    .stat-box h3 { font-size: 2rem; color: var(--color-2); font-weight: 800; margin-bottom: 0.2rem; }
+    .stat-box p { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+
+    /* Sections */
+    section { padding: 5rem 0; margin-bottom: 3rem; }
+    .section-subtitle {
+      text-align: center; color: var(--text-muted); font-size: 0.9rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: 2.5rem; font-weight: 800; margin-bottom: 4rem; text-align: center; color: var(--text-main);
+    }
+    .highlight-blue { color: var(--color-2); text-shadow: 0 0 15px rgba(79, 172, 254, 0.4); }
+
+    /* Single Column Grid Layout */
+    .grid-vertical { 
+      display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 800px; margin: 0 auto; 
+    }
+    
+    .card {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+      padding: 2.5rem; backdrop-filter: blur(10px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%); opacity: 0; transition: 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-5px); border-color: var(--color-1); box-shadow: 0 15px 30px rgba(0, 242, 254, 0.10);
+    }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-size: 1.8rem; margin-bottom: 1rem; position: relative; z-index: 1; color: var(--text-main); }
+    .card p { color: var(--text-muted); font-weight: 300; margin-bottom: 1.5rem; position: relative; z-index: 1; line-height: 1.7; font-size: 1.1rem; }
+    
+    .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; position: relative; z-index: 1; }
+    .tag {
+      background: rgba(255,255,255,0.05); padding: 0.5rem 1.2rem; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s;
+    }
+    .card:hover .tag { background: rgba(0, 242, 254, 0.1); color: var(--color-1); }
+
+    /* AI Automation Specific Box */
+    .automation-box {
+      border: 1px solid var(--color-2);
+      box-shadow: 0 0 30px rgba(79, 172, 254, 0.1);
+      background: linear-gradient(145deg, rgba(79, 172, 254, 0.05), rgba(0,0,0,0.5));
+    }
+    .automation-box .icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 45px; height: 45px; background: var(--color-2); border-radius: 12px; margin-bottom: 1.5rem;
+    }
+    .automation-list {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    @media (max-width: 500px) { .automation-list { grid-template-columns: 1fr; } }
+    .auto-item { display: flex; align-items: center; gap: 0.75rem; font-weight: 400; color: var(--text-main); font-size: 1.05rem; }
+    .auto-item svg { width: 20px; height: 20px; color: var(--color-2); }
+    
+    /* Clickable link fix */
+    .discuss-link {
+      display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-2); font-weight: 800; font-size: 1.1rem; transition: 0.3s;
+      position: relative; z-index: 10;
+    }
+    .discuss-link:hover { text-shadow: 0 0 10px rgba(79, 172, 254, 0.8); transform: translateX(5px); }
+
+    /* Process Flow */
+    .process-container { display: flex; flex-direction: column; gap: 1.5rem; max-width: 700px; margin: 0 auto; }
+    .process-step {
+      display: flex; gap: 1.5rem; align-items: flex-start; background: var(--card-bg); 
+      border: 1px solid var(--card-border); padding: 2rem; border-radius: 20px; 
+      backdrop-filter: blur(10px); transition: 0.3s;
+    }
+    .process-step:hover { border-color: var(--color-2); transform: translateX(10px); background: rgba(79, 172, 254, 0.05); }
+    .step-number {
+      background: linear-gradient(135deg, var(--color-1), var(--color-2));
+      color: #000; font-weight: 800; font-size: 1.2rem; min-width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center; border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3); flex-shrink: 0;
+    }
+    .step-content h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .step-content p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
+
+    /* ------------------------------------------- */
+    /* PREMIUM PROJECTS SECTION STYLES             */
+    /* ------------------------------------------- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; }
+    
+    .project-card { 
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%); 
+      border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2.5rem; 
+      display: flex; flex-direction: column; position: relative; overflow: hidden; 
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-2), transparent); opacity: 0; transition: 0.4s;
+    }
+    .project-card:hover { 
+      transform: translateY(-8px); border-color: rgba(255, 255, 255, 0.1); 
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05); 
+    }
+    .project-card:hover::before { opacity: 1; }
+
+    .project-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .badge { font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 50px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+    .cat-ai-auto { color: var(--color-2); background: rgba(79, 172, 254, 0.1); border: 1px solid rgba(79, 172, 254, 0.2); }
+    .cat-genai { color: var(--color-3); background: rgba(240, 147, 251, 0.1); border: 1px solid rgba(240, 147, 251, 0.2); }
+    .cat-ml { color: var(--color-1); background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.2); }
+    .cat-nlp { color: var(--color-4); background: rgba(245, 87, 108, 0.1); border: 1px solid rgba(245, 87, 108, 0.2); }
+    .cat-ds { color: #ffb400; background: rgba(255, 180, 0, 0.1); border: 1px solid rgba(255, 180, 0, 0.2); }
+
+    .badge-status { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #25D366; box-shadow: 0 0 8px rgba(37, 211, 102, 0.6); }
+
+    .project-card h3 { font-size: 1.4rem; color: #fff; margin-bottom: 0.75rem; line-height: 1.3; font-weight: 800; }
+    .project-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; flex-grow: 1; margin-bottom: 1.5rem; font-weight: 400; }
+
+    .card-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+    .card-tech span { color: #d4d4d8; font-size: 0.8rem; padding: 0.3rem 0.8rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; font-weight: 600; }
+
+    .btn-github { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; padding: 0.8rem; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); color: #fff; font-size: 0.95rem; font-weight: 800; transition: all 0.3s ease; }
+    .btn-github:hover { background: #fff; color: #000; box-shadow: 0 5px 15px rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    /* ------------------------------------------- */
+    /* PREMIUM SKILLS / TECH STACK SECTION         */
+    /* ------------------------------------------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .skills-grid {
+        grid-template-columns: 1fr; 
+      }
+    }
+
+    .skill-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+      height: 100%;
+    }
+
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-2), transparent);
+      opacity: 0; transition: 0.4s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      text-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+
+    .skill-card h3 {
+      font-size: 1.5rem;
+      color: #fff;
+      margin-bottom: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      font-weight: 400;
+      flex-grow: 1;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-tags span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #d4d4d8;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.8rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .skill-tags span img, .skill-tags span svg {
+      width: 14px; 
+      height: 14px; 
+      object-fit: contain;
+    }
+
+    .skill-card:hover .skill-tags span {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .skill-tags span:hover {
+      background: rgba(255,255,255,0.12) !important;
+      border-color: rgba(255,255,255,0.25) !important;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ------------------------------------------- */
+    /* PREMIUM EXPERIENCE TIMELINE STYLES          */
+    /* ------------------------------------------- */
+    .timeline-container { position: relative; max-width: 850px; margin: 0 auto; padding-left: 2.5rem; }
+    .timeline-container::before {
+      content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 100%;
+      background: linear-gradient(180deg, var(--color-1), var(--color-3), transparent); opacity: 0.3;
+    }
+    .timeline-item { position: relative; margin-bottom: 3.5rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-node {
+      position: absolute; left: -2.85rem; top: 0; width: 1.2rem; height: 1.2rem; background: var(--bg);
+      border: 3px solid var(--color-1); border-radius: 50%; box-shadow: 0 0 15px rgba(0, 242, 254, 0.6); z-index: 2; transition: 0.3s;
+    }
+    .timeline-item:hover .timeline-node { background: var(--color-1); box-shadow: 0 0 25px rgba(0, 242, 254, 1); }
+    .timeline-item:nth-child(even) .timeline-node { border-color: var(--color-3); box-shadow: 0 0 15px rgba(240, 147, 251, 0.6); }
+    .timeline-item:nth-child(even):hover .timeline-node { background: var(--color-3); box-shadow: 0 0 25px rgba(240, 147, 251, 1); }
+
+    .timeline-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 2.5rem;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 4px 30px rgba(0,0,0,0.1); position: relative; overflow: hidden;
+    }
+    .timeline-item:nth-child(odd) .timeline-card::before { background: linear-gradient(90deg, transparent, var(--color-1), transparent); }
+    .timeline-item:nth-child(even) .timeline-card::before { background: linear-gradient(90deg, transparent, var(--color-3), transparent); }
+    .timeline-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; opacity: 0; transition: 0.4s; }
+    .timeline-card:hover {
+      transform: translateX(10px); border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05);
+    }
+    .timeline-card:hover::before { opacity: 1; }
+
+    /* Experience Header Wrapper with Logo */
+    .tl-header-wrapper {
+      display: flex; gap: 1.2rem; align-items: center; margin-bottom: 1.5rem;
+    }
+    
+    .company-logo {
+      width: 52px; 
+      height: 52px; 
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03); 
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px); 
+      -webkit-backdrop-filter: blur(10px);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      flex-shrink: 0; 
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: #fff; 
+      font-weight: 700; 
+      font-size: 1.1rem; 
+      letter-spacing: 0.5px;
+      overflow: hidden; 
+    }
+    
+    .timeline-card:hover .company-logo {
+      border-color: var(--color-1); 
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.3); 
+      transform: scale(1.08);
+    }
+    
+    .timeline-item:nth-child(even) .timeline-card:hover .company-logo {
+      border-color: var(--color-3); 
+      box-shadow: 0 0 20px rgba(240, 147, 251, 0.3);
+    }
+
+    .company-logo img { 
+      width: 75%; 
+      height: 75%; 
+      object-fit: contain; 
+      transition: all 0.3s ease;
+    }
+    
+    .company-logo img.fill-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    
+    .company-logo svg { 
+      width: 24px; 
+      height: 24px; 
+      fill: var(--color-1); 
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-item:nth-child(even) .company-logo svg { fill: var(--color-3); }
+
+    .tl-header { flex-grow: 1; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+    .tl-title h3 { font-size: 1.6rem; color: #fff; font-weight: 800; margin-bottom: 0.2rem; line-height: 1.2; }
+    .tl-org { color: var(--color-1); font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px; }
+    .timeline-item:nth-child(even) .tl-org { color: var(--color-3); }
+
+    .tl-status { display: inline-flex; align-items: center; gap: 6px; padding: 0.4rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .status-current { background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.3); color: #25D366; }
+    .status-completed { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .status-current .status-dot { background: #25D366; box-shadow: 0 0 8px rgba(37, 211, 102, 0.8); }
+    .status-completed .status-dot { background: var(--text-muted); }
+
+    .tl-meta { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.5rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    .tl-meta-item { display: flex; align-items: center; gap: 0.4rem; }
+    
+    .tl-meta-item svg { width: 16px; height: 16px; opacity: 0.7; }
+    
+    .tl-summary { color: var(--text-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; font-weight: 400; }
+    
+    .tl-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tl-tech span { color: #fff; font-size: 0.8rem; padding: 0.35rem 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-weight: 600; transition: 0.3s; }
+    .timeline-card:hover .tl-tech span { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+
+    @media (max-width: 600px) {
+      .timeline-container { padding-left: 1.5rem; }
+      .timeline-node { left: -2.05rem; width: 1rem; height: 1rem; }
+      .timeline-card { padding: 1.8rem; }
+      .timeline-card:hover { transform: translateX(5px); }
+    }
+
+    /* ------------------------------------------- */
+    /* PREMIUM CERTIFICATES SECTION STYLES         */
+    /* ------------------------------------------- */
+    .cert-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); /* Forces 3 boxes per row */
+      gap: 2rem; 
+      max-width: 1100px; 
+      margin: 0 auto; 
+    }
+    
+    @media (max-width: 900px) {
+      .cert-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 600px) {
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+    
+    .cert-card { 
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%); 
+      border: 1px solid rgba(255, 255, 255, 0.05); 
+      border-radius: 20px; 
+      padding: 2.2rem; 
+      display: flex; 
+      flex-direction: column; 
+      position: relative; 
+      overflow: hidden; 
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(12px); 
+      -webkit-backdrop-filter: blur(12px); 
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+    
+    .cert-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-3), transparent); opacity: 0; transition: 0.4s;
+    }
+    
+    .cert-card:hover { 
+      transform: translateY(-8px); border-color: rgba(255, 255, 255, 0.1); 
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255,255,255,0.05); 
+    }
+    
+    .cert-card:hover::before { opacity: 1; }
+
+    .cert-icon {
+      width: 45px; height: 45px;
+      border-radius: 12px;
+      background: rgba(240, 147, 251, 0.1);
+      border: 1px solid rgba(240, 147, 251, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--color-3);
+      transition: 0.3s ease;
+      overflow: hidden;
+    }
+    
+    .cert-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .cert-card:hover .cert-icon {
+      background: var(--color-3);
+      color: #000;
+      box-shadow: 0 0 20px rgba(240, 147, 251, 0.4);
+      transform: scale(1.1) rotate(5deg);
+    }
+    
+    .cert-icon svg { width: 22px; height: 22px; fill: currentColor; }
+
+    .cert-card h3 { font-size: 1.25rem; color: #fff; margin-bottom: 0.5rem; font-weight: 800; line-height: 1.3; }
+    
+    .cert-issuer {
+      color: var(--color-1); font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .cert-issuer svg { width: 14px; height: 14px; opacity: 0.8; }
+
+    .cert-footer {
+      margin-top: auto; display: flex; justify-content: space-between; align-items: center; 
+      padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .cert-date { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; }
+
+    .btn-cert {
+      display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; font-size: 0.85rem; font-weight: 800; 
+      padding: 0.5rem 1.2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
+      border-radius: 50px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    
+    .btn-cert:hover {
+      background: var(--color-3); color: #000; border-color: var(--color-3); box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+    }
+    .btn-cert svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* Contact Links & WhatsApp Box */
+    .contact-wrapper { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 4rem; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 2rem; border-radius: 50px; 
+      background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main);
+      backdrop-filter: blur(10px); font-weight: 600; font-size: 1rem; transition: 0.3s; 
+    }
+    .social-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--color-1); color: var(--color-1); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2); }
+    .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .booking-wrapper {
+      max-width: 800px; margin: 0 auto; padding: 4rem; text-align: center; background: linear-gradient(135deg, rgba(37, 211, 102, 0.1), rgba(0,0,0,0.8));
+      border: 1px solid rgba(37, 211, 102, 0.3); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(37, 211, 102, 0.05);
+      position: relative; overflow: hidden;
+    }
+    .booking-wrapper::after {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(37, 211, 102, 0.1) 0%, transparent 60%); z-index: 0; pointer-events: none; animation: float 6s linear infinite;
+    }
+    .booking-content { position: relative; z-index: 1; }
+    .booking-content h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: #fff; }
+    .booking-content p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 3rem; }
+    
+    .btn-whatsapp { display: inline-flex; align-items: center; gap: 1rem; padding: 1.2rem 2.5rem; background: var(--whatsapp); color: #fff; font-size: 1.2rem; font-weight: 800; border-radius: 50px; transition: 0.3s; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3); }
+    .btn-whatsapp:hover { background: #1ebc5b; transform: translateY(-5px); box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5); }
+    .btn-whatsapp svg { width: 28px; height: 28px; fill: currentColor; }
+
+    /* ------------------------------------------- */
+    /* UPGRADED TESTIMONIAL SECTION                */
+    /* ------------------------------------------- */
+    #reviews {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+    
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .reviews-header .section-subtitle {
+      margin-bottom: 1.5rem;
+    }
+    
+    .reviews-header .section-title {
+      margin-bottom: 2rem;
+    }
+    
+    .reviews-desc {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 850px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .review-container { max-width: 1050px; margin: 0 auto; }
+    .review-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.5) 100%);
+      border: 1px solid var(--card-border); 
+      border-radius: 28px; 
+      padding: 4.5rem; 
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    .review-card:hover {
+      border-color: rgba(0, 242, 254, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 242, 254, 0.15), inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    
+    .quote-bg { 
+      position: absolute; top: -10%; right: -5%; width: 280px; height: 280px; 
+      fill: var(--color-2); opacity: 0.04; pointer-events: none; z-index: 0; 
+      transform: rotate(10deg);
+      transition: 0.5s ease;
+    }
+    
+    .review-card:hover .quote-bg { transform: rotate(0deg) scale(1.1); opacity: 0.08; fill: var(--color-1); }
+    
+    .testimonial-content { position: relative; z-index: 1; }
+    
+    .stars { display: flex; gap: 0.3rem; color: var(--star); font-size: 1.4rem; margin-bottom: 1.8rem; }
+    .review-text { font-size: 1.45rem; line-height: 1.8; color: var(--text-main); font-weight: 300; margin-bottom: 0; font-style: italic; letter-spacing: 0.2px; }
+    
+    .client-header { 
+      display: flex; 
+      align-items: center; 
+      gap: 1.25rem; 
+      margin-top: 3.5rem; 
+      margin-bottom: 3.5rem; 
+    }
+    
+    .client-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-2), var(--color-3));
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 15px rgba(79, 172, 254, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 800; color: #fff;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      flex-shrink: 0;
+      backdrop-filter: blur(10px);
+    }
+    
+    .review-card:hover .client-avatar { 
+      transform: scale(1.08); 
+      box-shadow: 0 0 25px rgba(79, 172, 254, 0.35); 
+      border-color: rgba(255,255,255,0.3); 
+    }
+    
+    .client-info-wrapper { display: flex; flex-direction: column; gap: 0.15rem; }
+    
+    .client-name-row { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.2rem; }
+    .client-name { font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: 0.2px; line-height: 1.1; }
+    
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.25rem 0.6rem; border-radius: 50px;
+      background: rgba(37, 211, 102, 0.08);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      color: #25D366; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      transition: 0.3s ease;
+    }
+    
+    .verified-badge:hover { background: rgba(37, 211, 102, 0.15); border-color: rgba(37, 211, 102, 0.4); box-shadow: 0 0 10px rgba(37, 211, 102, 0.15); }
+    .verified-badge svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 0.5; }
+    
+    .client-role { color: var(--text-muted); font-size: 1rem; font-weight: 500; letter-spacing: 0.2px; line-height: 1.3; }
+    .role-company { color: var(--color-1); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+    
+    .testimonial-divider { 
+      width: 100%; height: 1px; 
+      background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, transparent 100%); 
+      margin: 0 0 3rem 0; 
+    }
+    
+    .project-delivered h4 { color: var(--color-1); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; }
+    .project-delivered h3 { font-size: 1.4rem; color: #fff; font-weight: 700; margin-bottom: 1.8rem; }
+    
+    .tech-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; }
+    .tech-badge { 
+      color: #d4d4d8; font-size: 0.85rem; padding: 0.4rem 1rem; 
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); 
+      border-radius: 50px; font-weight: 600; transition: 0.3s;
+    }
+    .review-card:hover .tech-badge { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.2); }
+    
+    .impact-list { display: flex; flex-direction: column; gap: 1rem; }
+    .impact-item { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 1rem; color: var(--text-muted); font-weight: 400; line-height: 1.5; }
+    .impact-icon { color: #25D366; flex-shrink: 0; margin-top: 2px; }
+
+    @media (max-width: 600px) {
+      #reviews { padding-top: 6rem; padding-bottom: 6rem; }
+      .reviews-header { margin-bottom: 3.5rem; }
+      .review-container { max-width: 100%; }
+      .review-card { padding: 2.5rem 2rem; }
+      .quote-bg { width: 160px; height: 160px; top: -5%; right: -10%; }
+      .review-text { font-size: 1.2rem; }
+      .client-header { flex-direction: row; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; margin-bottom: 2.5rem; }
+      .client-avatar { width: 50px; height: 50px; font-size: 1.2rem; margin-top: 0.2rem; }
+      .client-name { font-size: 1.3rem; }
+      .client-name-row { gap: 0.6rem; }
+    }
+
+    /* ------------------------------------------- */
+    /* UPGRADED PREMIUM FOOTER STYLES              */
+    /* ------------------------------------------- */
+    footer { 
+      padding: 5rem 0 3rem; 
+      margin-top: 2rem;
+      position: relative;
+    }
+    .footer-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+    .footer-brand { font-size: 2rem; font-weight: 800; letter-spacing: 1px; color: #fff; }
+    .footer-brand span { color: var(--color-1); }
+    
+    .footer-tagline { 
+      font-size: 1.15rem; 
+      color: var(--text-muted); 
+      max-width: 550px; 
+      line-height: 1.6; 
+      font-weight: 400;
+    }
+    .footer-tagline .highlight { 
+      color: #fff; 
+      font-weight: 700; 
+      text-shadow: 0 0 10px rgba(255,255,255,0.15); 
+    }
+    
+    .footer-divider { 
+      width: 100%; 
+      height: 1px; 
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); 
+      margin: 2rem 0; 
+    }
+    
+    .footer-bottom { 
+      display: flex; 
+      justify-content: center;
+      align-items: center; 
+      width: 100%; 
+      position: relative;
+      padding: 1rem 0;
+    }
+    .footer-copy { color: var(--text-muted); font-size: 0.95rem; text-align: center; }
+    
+    .btn-top {
+      position: absolute;
+      right: 0;
+      display: flex; align-items: center; justify-content: center;
+      width: 45px; height: 45px; border-radius: 50%;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      color: #fff; transition: all 0.3s ease; text-decoration: none;
+    }
+    .btn-top:hover {
+      background: var(--color-1); border-color: var(--color-1); color: #000;
+      transform: translateY(-5px); box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+    }
+    .btn-top svg { width: 20px; height: 20px; fill: currentColor; }
+
+    @media (max-width: 600px) {
+      .footer-bottom { flex-direction: column; gap: 1.5rem; justify-content: center; }
+      .btn-top { position: relative; right: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="container">
+    <nav class="animate-up">
+      <div class="brand">Hamza Shoaib<span>.</span></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+      </div>
+    </nav>
+
+    <header class="hero animate-up delay-1">
+      
+      <!-- PROFILE PICTURE START -->
+      <div class="profile-img-container">
+        <!-- Make sure to name your image profile.png or profile.jpg and put it in your assets folder -->
+        <img src="assets/profile.png" alt="Hamza Shoaib">
+      </div>
+      <!-- PROFILE PICTURE END -->
+
+      <div class="status">● Available for work</div>
+      
+      <h1>I build AI systems that <br><span class="gradient">verify before they act.</span></h1>
+      
+      <p class="hero-about">
+        I'm Hamza Shoaib, an AI Engineer specializing in Machine Learning, Generative AI, AI Agents, RAG, and intelligent workflow automation. I build reliable, scalable AI solutions that solve real-world business problems and transform ideas into production-ready applications. Driven by continuous learning and hands-on development, I'm passionate about creating practical AI systems that deliver measurable impact.
+      </p>
+
+      <div class="hero-tags">
+        <span class="glow-tag">AI/ML Engineer</span>
+        <span class="glow-tag">GenAI & RAG</span>
+        <span class="glow-tag">n8n · Make · Zapier</span>
+        <span class="glow-tag">Python</span>
+        <span class="glow-tag">Competitive Programmer</span>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">View Portfolio →</a>
+        <a href="#contact" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm-.67 2L12 10.75 5.67 6h12.66zM19 18H5a1 1 0 01-1-1V7.25l7.4 4.62a1 1 0 001.2 0L20 7.25V17a1 1 0 01-1 1z"/></svg>
+          Connect me
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <h3>25+</h3>
+          <p>Projects Built</p>
+        </div>
+        <div class="stat-box">
+          <h3>10+</h3>
+          <p>Automation Workflows</p>
+        </div>
+        <div class="stat-box">
+          <h3>06</h3>
+          <p>Internships Completed</p>
+        </div>
+        <div class="stat-box">
+          <h3>02x</h3>
+          <p>CS50x Winner</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="services" class="animate-up delay-2">
+      <div class="section-subtitle">WHAT I DO</div>
+      <h2 class="section-title">Professional Solutions</h2>
+      
+      <div class="grid-vertical">
+        <div class="card automation-box">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="#000"><path d="M21 10.5h-1v-2c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v2H3c-1.1 0-2 .9-2 2v4c0 1.1.9 2 2 2h1v2c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-2h1c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2zM16 19H8v-4h8v4zM5 12c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm14 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>
+          </div>
+          <h3>Services</h3>
+          <p>I build AI-powered solutions that automate repetitive work, streamline business operations, and help organizations scale with intelligent automation.</p>
+          
+          <div class="automation-list">
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 🤖 AI Chatbots & Virtual Assistants</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 💬 WhatsApp Business Automation</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 📅 Appointment Scheduling Systems</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 📈 CRM & Lead Management</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 📧 Email Workflow Automation</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 🎯 Intelligent Lead Capture</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> ⚙️ Business Process Automation</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 🔄 Custom AI Workflows</div>
+            <div class="auto-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> 🧠 OpenAI & LLM Integrations</div>
+          </div>
+          
+          <a href="https://wa.me/923166162290" target="_blank" class="discuss-link">Let's Build Together ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="animate-up delay-3">
+      <div class="section-subtitle">CORE EXPERTISE</div>
+      <h2 class="section-title">Technical Stack</h2>
+      
+      <div class="skills-grid">
+        
+        <!-- 1. AI Engineering -->
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <h3>AI Engineering</h3>
+          <p>Building intelligent systems using Machine Learning, Deep Learning, NLP, Computer Vision, and Retrieval-Augmented Generation (RAG).</p>
+          <div class="skill-tags">
+            <span><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python"> Python</span>
+            <span>🧠 Machine Learning</span>
+            <span>🧠 Deep Learning</span>
+            <span><img src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="Scikit-learn"> Scikit-learn</span>
+            <span><img src="https://cdn.simpleicons.org/tensorflow/FF6F00" alt="TensorFlow"> TensorFlow</span>
+            <span><img src="https://cdn.simpleicons.org/pytorch/EE4C2C" alt="PyTorch"> PyTorch</span>
+            <span>📖 BERT & NLP</span>
+            <span>👁️ Computer Vision</span>
+            <span>🔍 RAG Systems</span>
+          </div>
+        </div>
+
+        <!-- 2. Generative AI -->
+        <div class="skill-card">
+          <div class="skill-icon">🧠</div>
+          <h3>Generative AI</h3>
+          <p>Developing AI-powered applications using Large Language Models, AI agents, prompt engineering, and modern GenAI frameworks.</p>
+          <div class="skill-tags">
+            <span><img src="https://cdn.simpleicons.org/openai/white" alt="OpenAI"> OpenAI</span>
+            <span><img src="https://cdn.simpleicons.org/anthropic/white" alt="Claude"> Claude</span>
+            <span><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Gemini"> Gemini</span>
+            <span><img src="https://cdn.simpleicons.org/langchain/white" alt="LangChain"> LangChain</span>
+            <span>🕸️ LangGraph</span>
+            <span><img src="https://cdn.simpleicons.org/huggingface/FFD21E" alt="Hugging Face"> Hugging Face</span>
+            <span>✍️ Prompt Engineering</span>
+            <span>🤖 AI Agents</span>
+          </div>
+        </div>
+
+        <!-- 3. AI Automation -->
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <h3>AI Automation</h3>
+          <p>Designing intelligent automation workflows that integrate AI models, APIs, and business processes.</p>
+          <div class="skill-tags">
+            <span><img src="https://cdn.simpleicons.org/n8n/FF6D5A" alt="n8n"> n8n</span>
+            <span><img src="https://cdn.simpleicons.org/make/white" alt="Make.com"> Make.com</span>
+            <span><img src="https://cdn.simpleicons.org/zapier/FF4A00" alt="Zapier"> Zapier</span>
+            <span><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram Bots"> Telegram Bots</span>
+            <span>🔗 API Integrations</span>
+            <span>⚙️ Workflow Automation</span>
+          </div>
+        </div>
+
+        <!-- 4. Development & Deployment -->
+        <div class="skill-card">
+          <div class="skill-icon">🚀</div>
+          <h3>Development & Deployment</h3>
+          <p>Developing, deploying, and maintaining scalable AI applications using modern development tools and cloud technologies.</p>
+          <div class="skill-tags">
+            <span><img src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI"> FastAPI</span>
+            <span><img src="https://cdn.simpleicons.org/streamlit/FF4B4B" alt="Streamlit"> Streamlit</span>
+            <span><img src="https://cdn.simpleicons.org/docker/2496ED" alt="Docker"> Docker</span>
+            <span><img src="https://cdn.simpleicons.org/git/F05032" alt="Git"> Git</span>
+            <span><img src="https://cdn.simpleicons.org/github/white" alt="GitHub"> GitHub</span>
+            <span><img src="https://cdn.simpleicons.org/jupyter/F37626" alt="Jupyter"> Jupyter Notebook</span>
+            <span><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="Azure"> Microsoft Azure</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="process" class="animate-up delay-4">
+      <div class="section-subtitle">HOW I WORK</div>
+      <h2 class="section-title">A proven <span class="highlight-blue">5-step process</span></h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom:4rem; margin-top:-2rem;">Clear milestones from first call to ongoing support.</p>
+      
+      <div class="process-container">
+        <div class="process-step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Discovery & Strategy</h3>
+            <p>We analyze your goals, audience, and bottlenecks to define success and map out a growth strategy.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Architecture & Planning</h3>
+            <p>Mapping out exact API endpoints, webhooks, and database schemas before writing a single line of code.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Build & Integration</h3>
+            <p>Building logic via Python or visual node builders, ensuring seamless data flow between all systems.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Launch & Optimize</h3>
+            <p>Rigorous edge-case testing, monitoring error logs, and refining workflows for maximum performance.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-number">05</div>
+          <div class="step-content">
+            <h3>Ongoing Support</h3>
+            <p>We don't just build and leave. You get reliable, long-term maintenance to ensure your systems stay updated, secure, and fully operational.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="animate-up delay-5">
+      <div class="section-subtitle">Portfolio</div>
+      <h2 class="section-title">Open Source & Deployments</h2>
+      <div class="projects-grid">
+        
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-genai">Generative AI</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>AI Chatbot with RAG</h3>
+          <p>Built an AI chatbot using Retrieval-Augmented Generation (RAG) and n8n that answers questions from custom knowledge bases with accurate, context-aware responses. Integrated LLMs and automated workflows to deliver reliable AI assistance.</p>
+          <div class="card-tech">
+            <span>Python</span><span>n8n</span><span>LangChain</span><span>OpenAI API</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/ai-chatbot-rag-n8n" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ai-auto">AI Automation</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Lead Management Automation</h3>
+          <p>Designed an end-to-end lead management workflow that automatically captures leads, validates data, stores records in Google Sheets, and sends personalized confirmation emails, eliminating repetitive manual tasks.</p>
+          <div class="card-tech">
+            <span>n8n</span><span>Webhooks</span><span>API Integration</span><span>CRM</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/n8n-Lead-Management-Automation" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-nlp">NLP</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Crisis Signal Detector</h3>
+          <p>Developed an AI-powered NLP application that analyzes user text to identify potential mental health crisis signals and provide early risk assessment using machine learning techniques.</p>
+          <div class="card-tech">
+            <span>Python</span><span>NLTK</span><span>Scikit-learn</span><span>Pandas</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/crisis-signal-detector" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ai-auto">AI Automation</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Certificate Automation Tool</h3>
+          <p>Built a Python-based certificate generation system that automatically creates personalized certificates from templates, reducing manual effort and ensuring consistent formatting.</p>
+          <div class="card-tech">
+            <span>Python</span><span>n8n</span><span>Pillow</span><span>Pandas</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/certificate-automation-tool" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ai-auto">AI Automation</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Weather Update Automation</h3>
+          <p>Developed an automated weather notification system using n8n that retrieves live weather data and sends scheduled updates to Telegram users through the OpenWeather API.</p>
+          <div class="card-tech">
+            <span>n8n</span><span>REST APIs</span><span>JSON</span><span>Webhooks</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/weather-update-automation-n8n" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-nlp">NLP</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>News Classifier (BERT)</h3>
+          <p>Fine-tuned a BERT model to classify news articles into multiple categories, improving text classification accuracy through transformer-based natural language processing.</p>
+          <div class="card-tech">
+            <span>Python</span><span>PyTorch</span><span>Hugging Face</span><span>Transformers</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/News-Classifier-Bert" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ml">Machine Learning</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Customer Churn ML Pipeline</h3>
+          <p>Created an end-to-end machine learning pipeline to predict customer churn, including data preprocessing, feature engineering, model training, evaluation, and performance optimization.</p>
+          <div class="card-tech">
+            <span>Python</span><span>Scikit-learn</span><span>XGBoost</span><span>Pandas</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/Customer-Churn-ML-Pipeline" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ml">Machine Learning</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Housing Price Prediction</h3>
+          <p>Built a multimodal deep learning model that combines property images and structured data to estimate housing prices with improved prediction accuracy.</p>
+          <div class="card-tech">
+            <span>Python</span><span>TensorFlow</span><span>Scikit-learn</span><span>NumPy</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/Multimodal-Housing-Price-Prediction" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ml">Machine Learning</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Heart Disease Prediction</h3>
+          <p>Developed a supervised machine learning model to predict heart disease risk from clinical data, supporting early diagnosis through data-driven insights.</p>
+          <div class="card-tech">
+            <span>Python</span><span>Logistic Regression</span><span>Seaborn</span><span>Pandas</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/Heart-Disease-Prediction" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <span class="badge cat-ml">Machine Learning</span>
+            <span class="badge-status"><span class="status-dot"></span>Completed</span>
+          </div>
+          <h3>Stock Price Prediction</h3>
+          <p>Implemented a machine learning model to forecast stock prices using historical market data, enabling trend analysis and predictive decision support.</p>
+          <div class="card-tech">
+            <span>Python</span><span>LSTM</span><span>Keras</span><span>Matplotlib</span>
+          </div>
+          <a href="https://github.com/hamxashoaib/Stock-Price-Prediction" target="_blank" class="btn-github">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            View on GitHub
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="animate-up delay-6">
+      <div class="section-subtitle">CAREER JOURNEY</div>
+      <h2 class="section-title">Professional <span class="highlight-blue">Experience</span></h2>
+      
+      <div class="timeline-container">
+        
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>Freelance AI & Automation Engineer</h3>
+                  <div class="tl-org">Independent</div>
+                </div>
+                <div class="tl-status status-current">
+                  <span class="status-dot"></span>Current
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Freelance
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Remote
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                January 2024 – Present
+              </div>
+            </div>
+            
+            <p class="tl-summary">Designing and building AI-powered applications, intelligent workflow automations, AI agents, RAG systems, and production-ready solutions using modern AI technologies for clients and personal projects.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>n8n</span><span>FastAPI</span><span>Docker</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <img src="https://media.licdn.com/dms/image/v2/D4D0BAQFImJOWJQrw7Q/company-logo_200_200/B4DZ47fBzzJ8AE-/0/1779114450389/flyrank_logo?e=2147483647&v=beta&t=rRSdi4dnwG7R42gjPK-H3cWP1pgWYaqEwWZWW131qgw" alt="FLYRANK company logo - digital marketing platform" class="fill-logo" onerror="this.outerHTML='<span>FR</span>'">
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>Backend Development</h3>
+                  <div class="tl-org">FLYRANK</div>
+                </div>
+                <div class="tl-status status-completed">
+                  <span class="status-dot"></span>Completed
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Internship
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Remote
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                June 2026 – Sept 2026
+              </div>
+            </div>
+            
+            <p class="tl-summary">Developing backend APIs, scalable services, and application infrastructure while collaborating with the engineering team on production-ready software.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>FastAPI</span><span>REST APIs</span><span>Git</span><span>GitHub</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <img src="https://www.decodelabs.tech/logo.svg" alt="DecodeLabs company logo - AI and technology solutions" onerror="this.outerHTML='<span>DL</span>'">
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>Generative AI Engineering</h3>
+                  <div class="tl-org">DecodeLabs</div>
+                </div>
+                <div class="tl-status status-completed">
+                  <span class="status-dot"></span>Completed
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Internship
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Remote
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                May 2026 – June 2026
+              </div>
+            </div>
+            
+            <p class="tl-summary">Built Generative AI applications, prompt engineering workflows, LLM-powered solutions, and AI automation systems during an intensive engineering internship.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>OpenAI</span><span>Prompt Engineering</span><span>LLMs</span><span>Generative AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <img src="assets/companies/developershub.png" alt="DevelopersHub Corporation logo - software development and engineering services" class="fill-logo" onerror="this.outerHTML='<span>DH</span>'">
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>AI & ML Engineering</h3>
+                  <div class="tl-org">DevelopersHub Corporation</div>
+                </div>
+                <div class="tl-status status-completed">
+                  <span class="status-dot"></span>Completed
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Internship
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Remote
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                May 2026 – June 2026
+              </div>
+            </div>
+            
+            <p class="tl-summary">Developed machine learning solutions, performed data preprocessing, model evaluation, and implemented practical AI workflows using industry-standard tools.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Machine Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <img src="assets/companies/corvit-system.jpg" alt="CORVIT Systems logo - AI and machine learning training provider" class="fill-logo" onerror="this.outerHTML='<span>CS</span>'">
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>AI & ML Professional Training</h3>
+                  <div class="tl-org">CORVIT Systems</div>
+                </div>
+                <div class="tl-status status-completed">
+                  <span class="status-dot"></span>Completed
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Professional Training
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                On-site
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                Feb 2026 – May 2026
+              </div>
+            </div>
+            
+            <p class="tl-summary">Successfully completed an intensive AI & Machine Learning training program covering Machine Learning, Deep Learning, Natural Language Processing (NLP), Microsoft Azure fundamentals, model deployment, and practical AI application development.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>Machine Learning</span><span>Deep Learning</span><span>NLP</span><span>Microsoft Azure</span><span>Model Deployment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            
+            <div class="tl-header-wrapper">
+              <div class="company-logo">
+                <img src="assets/companies/enigmatix.jpg" alt="Enigmatix logo - software development company" class="fill-logo" onerror="this.outerHTML='<span>EX</span>'">
+              </div>
+              <div class="tl-header">
+                <div class="tl-title">
+                  <h3>Python Developer</h3>
+                  <div class="tl-org">Enigmatix</div>
+                </div>
+                <div class="tl-status status-completed">
+                  <span class="status-dot"></span>Completed
+                </div>
+              </div>
+            </div>
+            
+            <div class="tl-meta">
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4zm10 15H4V8h16v11z"/></svg>
+                Internship
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                On-site
+              </div>
+              <div class="tl-meta-item">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                June 2025 – Dec 2025
+              </div>
+            </div>
+            
+            <p class="tl-summary">Developed Python-based applications, automated workflows, and collaborated on software development tasks in an on-site professional environment.</p>
+            
+            <div class="tl-tech">
+              <span>Python</span><span>Automation</span><span>Git</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="animate-up delay-7">
+      <div class="section-subtitle">CONTINUOUS LEARNING</div>
+      <h2 class="section-title">Certifications & <span class="highlight-blue">Achievements</span></h2>
+      
+      <div class="cert-grid">
+        
+        <!-- Certificate 1 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>Claude 101</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Anthropic
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2026</span>
+            <a href="https://verify.skilljar.com/c/jn2pwf4j996e" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 2 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>AI Fluency for Students</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Anthropic
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2026</span>
+            <a href="https://verify.skilljar.com/c/8yuz98k2abfb" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 3 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>Generative AI</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Decodelabs
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2026</span>
+            <a href="https://www.decodelabs.tech/certificate?email=hamza.shoaib.9026%40gmail.com&studentId=GA062295" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 4 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>AI/ML Engineering</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            DevelopersHub Corporation
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2026</span>
+            <a href="https://drive.google.com/file/d/1P94CrZ0hI9v8XRfhKNBnz6g7lZoN9eff/view?usp=drivesdk" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 5 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>CS50x Puzzle Day 2026</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Harvard University
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2026</span>
+            <a href="https://cs50.harvard.edu/certificates/c8114016-f741-4a5f-864a-a252130db174" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 6 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>Python Developer</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Enigmatix
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2025</span>
+            <a href="https://drive.google.com/file/d/1ToWwMNctYeGoJXIvmteYbXiEiZalxOi1/view?usp=sharing" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 7 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>CS50x Puzzle Day 2025</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Harvard University
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2025</span>
+            <a href="https://cs50.harvard.edu/certificates/54cf4ee5-0e78-41f1-9bfb-0787e4477f75" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Certificate 8 -->
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5c0 1.31.5 2.5 1.33 3.39L6.5 22l5.5-2 5.5 2-1.83-11.61A5 5 0 0012 2zm0 8a3 3 0 110-6 3 3 0 010 6z"/></svg>
+          </div>
+          <h3>Python for AI</h3>
+          <div class="cert-issuer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l4 1.81V17c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8.81L23 7l-11-5zm0 2.18l7 3.12-7 3.18-7-3.18 7-3.12zM17 17H7v-6.09l5 2.27 5-2.27V17z"/></svg>
+            Deep Embed
+          </div>
+          <div class="cert-footer">
+            <span class="cert-date">2024</span>
+            <a href="https://drive.google.com/file/d/1TGWaRAF7Jna2BxyB7FjR0jYzCOlABD5Z/view?usp=drivesdk" target="_blank" class="btn-cert">
+              Verify <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- UPGRADED PREMIUM TESTIMONIAL SECTION -->
+    <section id="reviews" class="animate-up delay-8">
+      <div class="reviews-header">
+        <div class="section-subtitle">CLIENT TESTIMONIAL</div>
+        <h2 class="section-title">Trusted by <span class="highlight-blue">Businesses</span> Worldwide</h2>
+        <p class="reviews-desc">
+          Real feedback from a client after successfully delivering an AI-powered Lead Management Automation solution.
+        </p>
+      </div>
+      
+      <div class="review-container">
+        <div class="review-card">
+          <!-- Background Quote Icon -->
+          <svg class="quote-bg" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          
+	  <div class="client-header">
+              <div class="client-avatar">JS</div>
+              <div class="client-info-wrapper">
+                <div class="client-name-row">
+                  <div class="client-name">Jessica Steel</div>
+                  <div class="verified-badge">
+                    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    Verified Client
+                  </div>
+                </div>
+                <div class="client-role">People & Culture Lead</div>
+                <div class="role-company">Make Agency</div>
+              </div>
+            </div>
+
+          <div class="testimonial-content">
+            <div class="stars">★★★★★</div>
+            
+            <p class="review-text">"Hamza automated our lead collection process and eliminated the manual work of managing inquiries. The workflow is reliable, organized, and has significantly improved our response time. Highly recommended."</p>
+
+            <div class="testimonial-divider"></div>
+
+            <div class="project-delivered">
+              <h4>Project Delivered</h4>
+              <h3>AI-Powered Lead Management Automation</h3>
+              
+              <div class="tech-badges">
+                <span class="tech-badge">n8n</span>
+                <span class="tech-badge">Google Forms</span>
+                <span class="tech-badge">Google Sheets</span>
+                <span class="tech-badge">Gmail Automation</span>
+                <span class="tech-badge">Workflow Automation</span>
+              </div>
+
+              <div class="impact-list">
+                <div class="impact-item">
+                  <svg class="impact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Automated Manual Lead Collection</span>
+                </div>
+                <div class="impact-item">
+                  <svg class="impact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Eliminated Repetitive Administrative Tasks</span>
+                </div>
+                <div class="impact-item">
+                  <svg class="impact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Faster Lead Response & Improved Workflow Efficiency</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="animate-up delay-9">
+      <div class="section-subtitle">GET IN TOUCH</div>
+      <h2 class="section-title">Let's Connect</h2>
+      
+      <div class="contact-wrapper">
+        <a href="https://github.com/hamxashoaib" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/ch-hamza-shoaib" target="_blank" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:hamzashoaib.ai@gmail.com" class="social-btn">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Email Me
+        </a>
+      </div>
+
+      <div class="booking-wrapper">
+        <div class="booking-content">
+          <h2>Ready to automate your workflow?</h2>
+          <p>Skip the forms and emails. Let's discuss your project directly on WhatsApp.</p>
+          <a href="https://wa.me/923166162290" target="_blank" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M12.031 21.066h-.011l-3.32-.894-1.127 3.256 3.498-1.026c1.196.347 2.456.534 3.74.534 6.627 0 12-5.373 12-12s-5.373-12-12-12-12 5.373-12 12c0 2.128.553 4.128 1.534 5.867l-2.316 6.744 6.945-2.222c1.666.892 3.568 1.401 5.602 1.401h.005c.004 0 .008 0 .012 0zm-7.616-4.605c-.886-1.332-1.402-2.906-1.402-4.6 0-4.686 3.814-8.5 8.5-8.5s8.5 3.814 8.5 8.5-3.814 8.5-8.5 8.5c-1.572 0-3.05-.427-4.326-1.178l-4.103 1.314 1.331-3.876zm9.22-3.136c-.23-.115-1.357-.67-1.567-.748-.209-.077-.362-.115-.515.115-.153.23-.593.748-.727.901-.134.153-.268.172-.498.057-1.303-.642-2.253-1.464-3.097-2.915-.134-.23-.014-.354.1-.469.103-.103.23-.268.345-.402.115-.134.153-.23.23-.383.077-.153.038-.287-.019-.402-.057-.115-.515-1.244-.707-1.704-.187-.447-.378-.387-.515-.394h-.44c-.153 0-.402.057-.612.287-.21.23-.804.785-.804 1.914s.823 2.22 1.053 2.527c.058.077 1.706 2.684 4.218 3.682 1.637.65 2.247.698 3.123.585.556-.072 1.357-.555 1.549-1.091.191-.536.191-.995.134-1.091-.057-.096-.21-.153-.44-.268z"/></svg>
+            Start a Project
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">Hamza Shoaib<span>.</span></div>
+      
+      <p class="footer-tagline">
+        Building reliable AI solutions through <span class="highlight">Machine Learning</span>, 
+        <span class="highlight">Generative AI</span>, and 
+        <span class="highlight">Intelligent Automation</span>.
+      </p>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Hamza Shoaib. All rights reserved. Built for speed and automation.</div>
+        
+        <a href="#top" class="btn-top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
