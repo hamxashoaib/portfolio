@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hamza Shoaib | AI & Automation Engineer</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -848,13 +849,34 @@
       .footer-bottom { flex-direction: column; gap: 1.5rem; justify-content: center; }
       .btn-top { position: relative; right: auto; }
     }
+
+    /* Logo */
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo h1{
+    margin: 0;
+}
   </style>
 </head>
 <body id="top">
 
   <div class="container">
     <nav class="animate-up">
-      <div class="brand">Hamza Shoaib<span>.</span></div>
+      <div class="logo">
+    <img src="assets/logo.png" alt="Hamza Shoaib Logo">
+    <h1>Hamza Shoaib<span>.</span></h1>
+</div>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#skills">Skills</a>
